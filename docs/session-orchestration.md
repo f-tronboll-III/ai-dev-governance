@@ -34,6 +34,33 @@ So the shop wrote its own protocol and revised it after every run: ten versions 
 | **Dispatched worker** | A background session the orchestrator starts | Same as a lane worker, with no tab | Wait without a wake pending (see Waking and silence) |
 | **Background subagent** | A subagent the orchestrator launches | Gathering, or a bounded change that ends at a preview | Production writes, migrations, DNS, env vars, ledger writes |
 
+How messages move during a run:
+
+```mermaid
+flowchart TB
+    OP(["<b>Operator</b><br/>one tab"])
+    subgraph OS["Orchestrator session: never touches client code"]
+        direction LR
+        SUB["Subagents<br/>gathering"]
+        ORCH["Orchestrator<br/>plans · sequences · relays"]
+        BOARD[("Board<br/>lanes · tasks · questions · rulings")]
+        SUB <--> ORCH <--> BOARD
+    end
+    subgraph WK["Workers: one task each, in their own worktrees"]
+        direction LR
+        W1["Lane worker<br/>repo A"]
+        W2["Dispatched worker<br/>repo B"]
+    end
+    LEDGER[("Shared ledgers<br/>one writer")]
+    PROD[("Production")]
+    OP <-->|"questions, decision first · answers relayed verbatim"| OS
+    OS <-->|"assignments out · accept, delta, question, DONE back"| WK
+    OS -->|"rows the workers send"| LEDGER
+    WK -->|"merge carries the approval, verbatim"| PROD
+    OS -.->|"independent check"| PROD
+    OP -.->|"permission prompts only"| WK
+```
+
 ### The board is the run's memory
 
 One markdown file per run, outside git: the orchestrator rewrites it dozens of times, and committing each change into a shared governance repo invites the commit sweep. It holds the lanes (worker, state, current task, last message), the tasks, the open questions, the rulings, the ledger queue, the Operator actions and a log. **A fresh orchestrator must be able to resume from the board alone**, so every state change is written to the board before the orchestrator replies to anyone. A task row carries:

@@ -44,6 +44,21 @@ Six clauses hold the gradient up:
 5. **No personal data crosses a non-trust boundary.** Customer, donor, patient, employee. No exceptions, no "just this one field."
 6. **Verification stays visible.** When an authoring actor consumes non-trust output, it shows the step: *"Recon said X; confirmed against \<primary source\> / corrected to Y."* Under heavy non-trust usage this is the only thing keeping the chain auditable.
 
+```mermaid
+flowchart BT
+    NT2["Another non-trust model"]
+    NT["<b>Non-trust</b><br/>recon agent · offload model · scheduled bots<br/>a lead: tagged, and expiring"]
+    PV["<b>Provisional</b><br/>co-strategist / red team<br/>strategy weighed · facts diffed"]
+    AU["<b>Authoring</b><br/>Strategist · Executor<br/>the verifying step"]
+    SRC[("Primary source<br/>code · production · the issuer's own page")]
+    ART["<b>Durable artifact</b><br/>handoff · commit · context file<br/>authored, tag removed, check shown"]
+    NT2 --x|"can't clear it: agreement is correlated error"| NT
+    NT -->|"lead, still tagged"| AU
+    PV -->|"critique, and live-state claims"| AU
+    AU <-->|"checks against"| SRC
+    AU ==> ART
+```
+
 ## How it works
 
 ### The cast, by grade

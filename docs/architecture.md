@@ -78,7 +78,7 @@ Each project's `AGENT.md` carries its own **changelog** — a ledger of every sh
 The handoff between them is the whole game:
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Strategist<br/>(designs from outside)"] -->|writes handoff spec| H[("Handoff spec<br/>in governance repo")]
     H --> E["Executor<br/>(runs inside the repo)"]
     E -->|reality-check vs production| C{Conflict?}
@@ -115,6 +115,39 @@ A cast that grows long enough also changes how messages move. At first the Opera
 | **Session orchestration** | One orchestrator session plans and relays for many Executor sessions; the Operator answers in one tab | [Session Orchestration](session-orchestration.md) |
 | **The super-orchestrator** | Requests from outside become work orders, then runs; only program-producible changes ship unattended | [The Super-Orchestrator](super-orchestrator.md) |
 | **Scheduled bots** | Agents on another vendor's platform follow signed instructions; a deployer bot alone creates and changes them | [Bot Fleets and the Deployer](bot-fleet.md) |
+
+```mermaid
+flowchart TB
+    OP(["<b>Operator</b><br/>verbatim answers · standing delegation · the reserved list"])
+    subgraph EX["Executor sessions: the only committers"]
+        direction LR
+        ORCH["Orchestrator<br/>plans · relays · keeps the board"]
+        W1["Worker<br/>own worktree"]
+        W2["Worker<br/>own worktree"]
+        ORCH <--> W1
+        ORCH <--> W2
+    end
+    subgraph CA["Callable actors: launched read-only"]
+        direction LR
+        ST["Strategist"]
+        CS["Co-Strategist"]
+        RT["Recon agent /<br/>red team"]
+    end
+    MAIL[/"Client requests<br/>(a design: read by a lane with no tools)"/]
+    REPO[("Repos and<br/>governance files")]
+    subgraph PF["Another vendor's platform"]
+        BOTS["Scheduled bots"]
+    end
+    OP <-->|one tab| ORCH
+    EX -->|"a launcher checks limits at launch"| CA
+    CA -.->|"answer files: designs, tagged leads"| EX
+    MAIL -.->|"work orders, data only"| ORCH
+    W1 & W2 -->|commit · push| REPO
+    REPO -->|"signed cards, read fresh each run"| BOTS
+    BOTS -.->|"drops, graded at pickup"| REPO
+```
+
+Solid arrows carry authority or code. Dotted arrows carry output that is checked before anything acts on it.
 
 The invariant across all four: authority travels only as the Operator's verbatim words or a standing delegation they wrote, and every gate that matters is code that refuses, not an instruction to the actor it gates.
 

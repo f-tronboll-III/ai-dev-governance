@@ -22,6 +22,28 @@ The obvious fix — let the Executor call the other models itself — was adopte
 
 ## How it works
 
+One launch, end to end:
+
+```mermaid
+sequenceDiagram
+    participant E as Executor
+    participant L as Launcher (one per actor)
+    participant A as Actor (read-only)
+    participant F as Answer file
+    E->>L: a brief naming repo paths, a model and an effort
+    L->>A: start with its seat, empty connectors, no user settings
+    A-->>L: initialization record: tools, connectors, billing, mode
+    alt any mismatch
+        L-xA: kill the run, with its own exit code
+    else all match
+        A->>A: read the repos on disk
+        A-->>L: final message
+        L->>F: the prompt at the top, the answer, a run record at the bottom
+        L->>L: read back the model and effort from the session log
+        E->>F: verify by grade, then commit
+    end
+```
+
 1. **One launcher per actor, and never a bare call.** The Strategist, the Co-Strategist and the recon agent each get a wrapper script, and the Executor may launch them only through it. The wrapper *is* the role: it carries the containment, the drop location and the run record, so none of them depends on the Executor remembering.
 
 2. **Contain by construction.** A designer needs to read and think; it never needs to change anything.

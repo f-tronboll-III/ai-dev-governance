@@ -45,9 +45,17 @@ Any one of these makes the red team mandatory:
 
 ### Where it sits
 
-```text
-Sanity Check → build → review → QA (CI green, pushed, deploy READY)
-            → red team → Executor's verification → dispositions → governance sync
+```mermaid
+flowchart TB
+    SC["Sanity Check"] --> BLD["Build · review"] --> QA["QA gate<br/>CI green · pushed · READY<br/>shipped switched off"]
+    QA --> RT["Red team<br/>other model family<br/>pinned commit · code only"]
+    RT -.->|"vendor refuses"| SI["Same-family stand-in<br/>same brief, flagged"]
+    RT --> VER["Executor verifies<br/>every finding"]
+    SI --> VER
+    VER --> DISP["Dispositions<br/>fix · ledger · Operator<br/>Medium and up fixed first"]
+    DISP -->|"a fix hits a trigger"| RT
+    DISP --> ON["Done · switched on<br/>· called ready"]
+    ON --> GS["Governance sync"]
 ```
 
 - **The push isn't held.** The deploy is still the review.

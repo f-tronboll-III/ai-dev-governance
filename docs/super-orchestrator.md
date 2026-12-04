@@ -24,6 +24,40 @@ Three walls stood in the way, and the first draft walked into two of them.
 
 ## How it works
 
+The path a request takes under the ruled design, at Phase 2. In Phase 0 it stops at the work order and writes down what it would have done.
+
+```mermaid
+flowchart TB
+    MAIL[/"Client email: untrusted"/]
+    subgraph C1["Code, no model"]
+        AUTH["Authenticate the original<br/>aligned DMARC or DKIM · exact mailbox on the board"]
+        STRIP["Strip quoted replies and forwards"]
+    end
+    subgraph RL["Reader lane: sees mail · holds nothing · can't act"]
+        READER["Reader<br/>no tools, no vault, no settings"]
+    end
+    WO[("Work order<br/>class · target · old and new as data")]
+    PICK["Code picks the repo<br/>only if exactly one registered site"]
+    subgraph BL["Builder lane: holds one repo · never sees mail"]
+        BUILD["Orchestrator and workers<br/>worktree, the repo's own checks"]
+        GATE{"Diff gate<br/>refuses the push"}
+    end
+    AUTO["Auto-ship<br/>a program-made diff"]
+    PREV["Preview<br/>one-word approval"]
+    HOLD["Held for the Operator<br/>fixed template, no client words"]
+    CHECK["Production body check from outside<br/>revert the commit on failure"]
+    subgraph CL["Courier lane: one message out"]
+        COUR["Reply to the authenticated sender"]
+    end
+    MAIL --> AUTH --> STRIP --> READER --> WO --> PICK --> BUILD --> GATE
+    AUTH -->|"fails or missing"| HOLD
+    PICK -->|"ambiguous"| HOLD
+    GATE -->|"allowlisted class"| AUTO --> CHECK
+    GATE -->|"everything else"| PREV --> CHECK
+    GATE -->|"denylist, or the<br/>Always-the-Operator list"| HOLD
+    CHECK --> COUR
+```
+
 ### Three lanes, one capability each
 
 | Lane | Sees untrusted mail | Holds credentials or private data | Can act outward |

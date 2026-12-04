@@ -26,6 +26,16 @@ Writing the fix down required a baseline, and the baseline was worse than the ob
 | **D2 — Record it** | One row in the defect ledger | Everything you observe and aren't fixing now, that a ceiling can't hold |
 | **D3 — Baseline it** | Encode today's state as a ceiling the build enforces | Countable classes — lint warnings, an allowlist, a disabled rule with a reason |
 
+```mermaid
+flowchart TD
+    OBS["A defect you observed<br/>(a check that didn't run counts)"] --> Q1{{"<b>Is a fix required now?</b><br/>in a file you're changing,<br/>an error in a repo<br/>you're committing to,<br/>or mechanical and bounded"}}
+    Q1 -->|yes| D1["<b>D1</b> Fix it this session"]
+    Q1 -->|no| Q2{{"<b>A countable class,<br/>and not an error?</b><br/>warnings · an allowlist<br/>· a disabled rule"}}
+    Q2 -->|yes| D3["<b>D3</b> A ceiling that only goes down"]
+    Q2 -->|no| D2["<b>D2</b> One ledger row<br/>the literal message, why deferred"]
+    D1 & D2 & D3 --> SUM["Named in the completion summary"]
+```
+
 There is no D4. *"Mentioned in the summary"* and *"noted for later"* are not dispositions.
 
 Two limits keep this from turning into a different failure:

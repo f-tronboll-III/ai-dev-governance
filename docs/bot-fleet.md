@@ -25,6 +25,33 @@ The record also showed what worked. **The bots that got graded improved.** The c
 
 ## How it works
 
+The fleet on one page:
+
+```mermaid
+flowchart TB
+    subgraph SM["Signing machine: the platform can't reach it"]
+        KEY["Private key"]
+    end
+    subgraph GR["Governance repo, main branch"]
+        CON["Contract"]
+        CARD["Bot cards<br/>own path on line 1 · revision"]
+        ORD["Deployer orders<br/>expiry · one-time id"]
+        DROP["Each bot's own folder"]
+    end
+    subgraph VP["Vendor platform"]
+        DEP["Deployer bot"]
+        BOT["Scheduled bot<br/>routine: one fixed line<br/>with the public key pinned"]
+    end
+    PICK["Pickup<br/>no connectors · one record<br/>confirmed · refuted · unverifiable"]
+    ATT["Attended session<br/>applies what was proposed"]
+    KEY -->|signs| CON & CARD & ORD
+    ORD -->|"verified orders only"| DEP
+    DEP -->|"create · update · pause<br/>never delete"| BOT
+    CON & CARD -->|"read fresh, signatures verified"| BOT
+    BOT -->|"a drop every run<br/>CI rejects other paths"| DROP
+    DROP --> PICK --> ATT
+```
+
 ### One contract, read fresh every run
 
 A single contract file in the governance repo binds every bot, and every bot reads it at the start of **every** run, never from a copy in its own memory. A bot that disagrees with a rule says so in its output; the Executor changes the contract; a bot never works around it. The rules that did the most work:
