@@ -65,11 +65,11 @@ Committed as the clone's configured identity, with the role in the message trail
 
 ## What was NOT ported (deliberately)
 
-- **Extracting a client's data from platforms that forbid scraping** (2026-11-27). It is a legal posture the Operator accepted for their own business, not a pattern to recommend to strangers.
+- **One operator ruling about handling data a client already holds.** It is specific to the source shop's business, not a pattern for this playbook.
 - **Backup snapshot checks, rendered UI review, the evidence-driven toolchain install.** These are real, but they are operations or UI practice. Only one sentence of the toolchain work was ported: don't install a tool your guards can't see.
 - **Harness-specific mechanics.** Named tools, background-session commands, the experimental team flag, the messaging hold's exact permission modes, the vendor's agent-platform features. The docs describe what each mechanism does, so a reader can map it to their own harness.
 - **Every identifier.** Client, person and repo names; account and endpoint ids; the signing public key; model and vendor names in new prose; internal role abbreviations; ledger and ruling row numbers.
-- **Still held for a later pass:** inference-as-suggestion, the content-generation governance shape, and the client-data platform rules as a generalized "client-owned data" pattern if a non-legal framing emerges.
+- **Still held for a later pass:** inference-as-suggestion and the content-generation governance shape.
 
 ## Files modified this session
 
@@ -103,8 +103,17 @@ Committed as the clone's configured identity, with the role in the message trail
 ## Verification
 
 - **Links and anchors:** an ephemeral checker over every markdown file in the repo (template excluded) found every relative link resolving, and every in-repo anchor resolving under GitHub's slug rules. **Negative control:** a fixture with one missing file and one missing anchor. Both were reported with exit 1, while a valid em-dash anchor and a valid numbered-heading anchor in the same fixture passed. The checker was not committed, per the 2026-06-12 precedent.
-- **Vendor, identifier and jargon scrub** over every added line and new file: zero vendor or model names, zero client, person or repo identifiers, zero account ids or key material, and no internal role abbreviations. The only hits were the generic word "vault". **Control:** a planted vendor name was caught before the clean result was trusted.
+- **Vendor, identifier and jargon scrub** over every added line and new file: no vendor or model names apart from the repo host's name in one technical reference (its heading-slug rules), zero client, person or repo identifiers, zero account ids or key material, and no internal role abbreviations. The only hits were the generic word "vault". **Control:** a planted vendor name was caught before the clean result was trusted.
 - **Markdown lint** on all 24 touched files with the repo's own style exceptions (long lines, inline HTML in the README header). Clean after Δ7. The first lint run reported "0 files linted" because the shell passed the file list as one argument. That was a check that couldn't look, so it was re-run properly rather than read as clean.
+
+## Addendum: leak red team of this pass (same day)
+
+After `779fe30` was pushed, the recon agent red-teamed the pass for leaks, comparing the public text with the private sources. The brief rested on one premise: the README's provenance names the source shop, so every detail here is attributable to it. "De-identified" therefore has to mean that no client or person can be picked out, and that nothing helps an attacker against the shop's current systems. Every finding was verified by the Executor before anything changed.
+
+- **Thirteen findings and three factual contradictions.** Nine findings held in whole or in part and were fixed in the follow-up commit. One was refuted as a live exposure (the fix had landed the same day; the text now says so). One was already public from an earlier pass. One was declined: published timings of a defect fixed everywhere. One could not be re-run, and the evidence that its fix is installed is indirect.
+- **What changed:** four passages described live operational details of the source shop and were rewritten as generic practice. Two worked examples could identify a client and were abstracted. The "not ported" list had itself disclosed more than it withheld, and was reworded. One small business figure was removed, and one vendor product name was replaced.
+- **What a scrub can't catch:** the identifier scrub above was clean, and the red team still found leaks. A grep finds names. It can't find a combination of harmless-looking details that identifies a client, or a description of a live weakness written in generic words. A leak review against the private sources is now part of every pass.
+- **History:** the earlier wording remains in the public history at `779fe30`. Rewriting a public repo's history is an Operator decision.
 
 ## Operator Action Block
 
@@ -117,4 +126,4 @@ None. Docs-only session; pushed.
 - The QA gate is ten steps and the lifecycle eleven; the red team sits after the gate and inside step 7, by design (Δ4).
 - `super-orchestrator.md` describes a design. When the source shop builds it, update the status line and replace design claims with measured ones (Phase 0 agreement rate, rollbacks).
 - `session-orchestration.md` reflects the source protocol at v0.10, which is still revised after every run. The next pass should diff against its revision log from v0.10 on.
-- Held: inference-as-suggestion; content-generation governance; a non-legal framing of client-owned data.
+- Held: inference-as-suggestion; content-generation governance.

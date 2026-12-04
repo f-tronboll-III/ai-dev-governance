@@ -66,8 +66,8 @@ The operator invokes it, because it runs in their session. This is the same shap
 
 **Credentials follow one boundary: a secret value never enters the transcript.** An earlier version of this doc said the operator types every password and every two-step code. The source shop has since moved two credential classes to the agent, by an operator ruling, and kept everything bound to a device with the human:
 
-- **Passwords.** A password the operator hands over goes straight into the credential store, by a masked read that never echoes it. To sign in, the agent fills the field from a short-lived, owner-only file that it opens in a throwaway tab and deletes immediately. It never types the value through a tool whose arguments are logged. It makes one attempt, and a refusal goes back to the human, because repeated failures lock accounts.
-- **Emailed sign-in codes.** The agent requests the code and reads it from the operator's mailbox itself. It takes only the newest message from that site's own sender that arrived after the request.
+- **Passwords.** A password the operator hands over goes straight into the credential store without being echoed. The agent fills it by a path that never passes the value through a tool whose arguments are logged. It makes one attempt, and a refusal goes back to the human, because repeated failures lock accounts.
+- **Emailed sign-in codes.** The agent requests the code and reads it itself, only from a message it can tie to that site's own sender and to its own request.
 - **Still the human's:** authenticator and SMS codes, device approvals, passkeys and CAPTCHAs. Whoever holds the device answers.
 
 ### Scheduled watchers

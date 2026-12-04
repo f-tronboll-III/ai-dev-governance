@@ -16,7 +16,7 @@ Three walls stood in the way, and the first draft walked into two of them.
 
 1. **The lethal combination.** The agent would read untrusted email, hold the fleet's credentials, and deploy to production. Private data, untrusted input and a way to act outward, in one agent, is the setup every prompt-injection writeup warns about.
 2. **The orchestrator can waive its own gates.** Session orchestration gives the orchestrator standing delegation to approve and merge. So a gate written as an instruction to the orchestrator ("hold anything touching sign-in") is a gate it can decide doesn't apply.
-3. **A small request is not a small change.** A client asked to change an order "from a half to a whole". It read as "make a field editable". The build needed a production migration, a database rule so no item could be sold more than once over, and a change to the weight the invoice reads. That's why "does this need the Operator?" can't be a model's judgment call: the request gives no hint of what the change will touch.
+3. **A small request is not a small change.** A client asked to make one existing field on an order page editable. The build needed a production migration, a new uniqueness rule in the database, and a change to a value the invoice reads. That's why "does this need the Operator?" can't be a model's judgment call: the request gives no hint of what the change will touch.
 
 ## The rule
 
@@ -41,7 +41,7 @@ Three walls stood in the way, and the first draft walked into two of them.
 
 The client board lists the people at each client who may ask for work. A message counts only when its authentication proves that sender. The first draft got this wrong in an instructive way:
 
-- **Most client mail arrived forwarded.** Clients wrote to a business address, and an inbound forwarder re-sent it to the Operator's mailbox. The authentication results on that copy describe the shop's own forwarder, not the client. The display name was copied from the original, so it said whatever the original said.
+- **A forwarded copy authenticates the forwarder.** When client mail reaches you through an inbound forwarder, the authentication results on the copy describe the forwarder, not the client. The display name is copied from the original, so it says whatever the original said.
 - **So the check reads the original**, from the inbound provider's raw message. It takes only the provider's own authentication block (forged copies of that header sit below it and are ignored), requires an **aligned** DMARC or DKIM pass, then **exact mailbox equality** with one board row.
 - **What doesn't count:** an SPF-only pass, a whole-domain trust list, and a display name.
 - **A missing raw message or header is held, never guessed.** The reader never sees a From line. It gets a sender id the code has already accepted.
@@ -125,7 +125,7 @@ The shop's draft tool had twice turned a "draft" into a sent client email. So:
 
 ## Worked example
 
-The "half to a whole" request, under the ruled design:
+The editable-field request from the wall, under the ruled design:
 
 ```text
 Intake    raw original fetched; aligned DKIM pass; mailbox equals one board row → sender id 41
@@ -133,7 +133,7 @@ Reader    class: "small feature: make an existing field editable"; target: order
           (no repo guess needed: the sender has one registered site)
 Gate      "make an existing field editable" is a one-word preview approval, never unattended
 Builder   builds on a branch; the change touches a migration folder → denylist match
-Diff gate HOLD: migration. Also flagged: a sell-count rule (price/stock semantics)
+Diff gate HOLD: migration. Also flagged: a new uniqueness rule (stock semantics)
 Operator  fixed-template email: client, job id, gate "migration", admin link
           next session in that repo prints: <repo> job 41 held: migration
 ```

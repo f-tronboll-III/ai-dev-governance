@@ -15,7 +15,7 @@ The source shop runs one repo per client, and shares code by copying it, never b
 
 Agents make both worse. Copying the nearest working example is exactly what an agent does when told "add a FAQ like the one on that site". It does it fast, and the output looks clean.
 
-Then the red team showed the stakes. A [post-build red team](post-build-red-team.md) of one client's guest portals found a timing difference in sign-in: an address that could sign in got its answer after a database write and a mail send, and a stranger's was refused at once. The page text was identical, but the wait told an outsider who had access. **It was in the core of the shared sign-in component, so it was live on all thirteen sites that used it.** Because those sites installed the component instead of porting it, one fix could reach all of them.
+Then the red team showed the stakes. A [post-build red team](post-build-red-team.md) of one client's new portal found a timing difference in sign-in: an address that could sign in got its answer after a database write and a mail send, and a stranger's was refused at once. The page text was identical, but the wait told an outsider who had access. **It was in the core of the shared sign-in component, so it was in the code of all thirteen sites that installed it.** Because those sites installed the component instead of porting it, one fix could reach all of them.
 
 ## The rule
 

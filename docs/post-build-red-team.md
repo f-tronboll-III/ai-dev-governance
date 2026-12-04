@@ -17,7 +17,7 @@ A recon agent from a different model family then attacked the built code at maxi
 - one challenge to a design choice the Operator had already ruled on;
 - one risk already bounded by an existing sweep.
 
-One of the six was a timing difference that told a stranger whether an email address could sign in. It sat in the core of a shared sign-in component, so it was live in all thirteen sites that installed that component. Separately, one sub-claim was refuted and two severities were rated a step too high.
+One of the six was a timing difference that told a stranger whether an email address could sign in. It sat in the core of a shared sign-in component, so it was in the code of all thirteen sites that installed that component. Separately, one sub-claim was refuted and two severities were rated a step too high.
 
 All six were fixed the same day, and nothing was exposed, because the portals had shipped switched off.
 
@@ -88,7 +88,7 @@ The verification lives in its own document beside the design: what was tested, h
 - **A finding in a shared component is fixed in the component** and upgraded into every adopter ([Component Models](component-models.md)).
 - **A named trade-off, a ruled decision, or a refuted claim** is recorded with its evidence and needs no action.
 - **Fixes that themselves hit a trigger get one narrow re-run** covering the fixes and what they touch.
-- **Fixes to how personal data is forgotten always get their own narrow pass.** Forgetting reaches across modules: the merge, the importers, every place a sealed copy lives. In one build, a fifth pass that read only the fixes from passes three and four found three Medium gaps in forgetting a guest. One was older than the build itself: a forgotten guest's name stayed in the title of every booking they had been on.
+- **Fixes to how personal data is forgotten always get their own narrow pass.** Forgetting reaches across modules: the merge, the importers, every place a sealed copy lives. In one build, a fifth pass that read only the fixes from passes three and four found three Medium gaps in forgetting a person. One was older than the build itself: a forgotten person's name stayed in the titles of records they had appeared on.
 - **The attack lists grow from the misses.** When verification confirms a defect that nothing in the brief's attack lists would have pointed at, add that item to the list for its class of work. The brief gains a new attack item every time it's outrun.
 
 ### What it costs, and what it doesn't
@@ -97,27 +97,27 @@ The recon agent's tokens aren't the constraint. The Executor's verification time
 
 ## Worked example
 
-The guest-portal run from the wall, five of its eleven rows (de-identified):
+The portal run from the wall, five of its eleven rows, abstracted:
 
 ```text
-Work       guest portals: sign-in, a stay guide with a door code, an event-day page
+Work       a signed-in portal for a client's customers, plus a shareable link page
            triggers: a new surface outsiders can reach; personal data
 Shipped    switched off in production; CI green; deploy READY
 Red team   pinned commit, detached worktree, code only, highest effort
 
  #  Red team's claim                                     Its rating  Executor's result
- 1  A phone keeps showing a door code the office has      High        Holds. Medium: the card sends
-    since changed                                                     only "a code is set", so the
-                                                                      phone shows its kept copy
- 4  The event-day link returns the itinerary; the         Medium      Not a defect: a ruled design
-    design asked for a shell page                                     choice, its cost already named
- 5  An event cancelled by an import shows for up to       Medium      Holds as described: a named
-    an hour                                                           trade-off. Low
+ 1  A customer's device keeps showing a value the         High        Holds. Medium: the page sends
+    business has since changed                                        only a flag, so the device
+                                                                      shows its cached copy
+ 4  The shareable link returns more than the design's     Medium      Not a defect: a ruled design
+    shell page                                                        choice, its cost already named
+ 5  A record cancelled by an import still shows for up    Medium      Holds as described: a named
+    to an hour                                                        trade-off. Low
  6  Sign-in is slower for an admitted address             Medium      Holds, fleet-wide. Medium: same
                                                                       body, different wait, so a
                                                                       stranger learns who can sign in
- 7  Adding a guest sends mail the portal's off-switch     Medium      Holds in part. Medium: a
-    doesn't cover; no send cap                                        booker could send mail to
+ 7  Inviting another person sends mail that the           Medium      Holds in part. Medium: a
+    portal's off-switch doesn't cover; no send cap                    customer could send mail to
                                                                       strangers' addresses
 
 Result     6 real defects, 3 named trade-offs, 1 ruled choice, 1 risk already bounded

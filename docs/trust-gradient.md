@@ -80,8 +80,8 @@ Some agents arrive as a connected server you call, billed per task by their vend
 
 - **Every tool its server exposes gets a rule, and a new tool gets one the same day.** One server documented four tools and exposed fourteen.
 - **Tools that start paid work, approve an action, or send your data out are ask rules.** In the source shop's harness an ask rule prompts in every interactive mode and refuses in unattended ones, so no unattended run can start a paid task.
-- **Set a monthly cap, and read usage before and after every task.** As a standing co-strategist, one such agent had cost ten times its later monthly cap.
-- **Say where its read-only limit is actually enforced.** Write access switched off inside the vendor's app is a limit the vendor enforces; the OAuth grant at the code host may still carry write.
+- **Set a monthly cap, and read usage before and after every task.** Used as a standing co-strategist, these agents can cost far more than you'd guess from one task.
+- **Confirm a read-only limit at the provider that issued the grant.** A switch inside the agent's own app is a different control from the scope of the grant itself.
 - **Treat every report as a lesson.** File it unedited, review it, and write down what it did that your own version wouldn't have done. Where the brief allows, start your own version of the report on the same brief *before* reading theirs. When yours matches or beats theirs on a type of report twice in a row, stop commissioning that type.
 
 ### Provisional trust — trust the strategy, verify the facts

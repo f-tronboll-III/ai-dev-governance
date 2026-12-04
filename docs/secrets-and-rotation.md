@@ -200,7 +200,7 @@ The discipline traded a 30-minute setup for a leak resolution that took 15 minut
 | Trusting a public repo's successful read to prove a token works | Public repos fall through to anonymous access; a malformed token reads fine and fails only on write | Verify a token against an authenticated identity call, or a non-mutating write check |
 | Disconnecting an agent's access from inside the agent's own app | The grant at the issuer survives, and keeps refreshing | Revoke at the issuer or identity provider; confirm from the platform's own inventory |
 | A token with no named consumer | Nobody can tell whether it's safe to delete, so it stays forever | One register row per grant, written the day it is made |
-| Typing a password through a tool whose arguments are logged | The value lands in the transcript | Fill from a short-lived owner-only file, opened and deleted at once |
+| Typing a password through a tool whose arguments are logged | The value lands in the transcript | Fill it by a path that never puts the value in a logged argument |
 
 ## Adapt it to your setup
 
