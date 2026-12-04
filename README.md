@@ -15,9 +15,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey" alt="License CC BY 4.0"></a>
 </p>
 
-<!-- Add your Runway hero banner at assets/hero.png, then this renders. Delete these two lines if you don't want a banner. -->
 <p align="center">
-  <img src="assets/hero.png" alt="AI Dev Governance — a Strategist plans, an Executor ships, files keep them in sync" width="820">
+  <img src="assets/hero.jpg" alt="Isometric illustration: AI planners at a drafting table and scout drones send tagged papers to one AI at a console, the only station cabled through a checkpoint gate to the servers, while a person on a balcony keeps a hand on the lever" width="820">
 </p>
 
 ---
