@@ -39,6 +39,12 @@ None of that breaks the split. The Strategist/Executor line is about **who commi
 
 The full grading rules — how a tag comes off, why a read-only critic gets provisional trust rather than full or none, and why the outside view has to come from a different model lineage — are in [The Trust Gradient](trust-gradient.md). The rest of this doc is the two-role spine and the human line around it, which every added actor inherits unchanged.
 
+### When the Executor can call the Strategist
+
+The split began with the Strategist in a chat app and the Operator carrying briefs and answers between the two. It doesn't have to stay that way. The Executor can launch the Strategist, a Co-Strategist and the recon agent itself, and the Operator stops being the message bus.
+
+What must not move is the line. A Strategist the Executor launches still can't write, commit, or reach production, and a prompt can't guarantee that. The launcher has to: read-only tools, no connectors, no inherited settings, all checked when the run starts, and the launcher, not the Strategist, writes the answer file. Every answer is still a design that the Executor reality-checks before building on it. → [Callable Actors](callable-actors.md)
+
 ### The Operator: the implicit third role
 
 Strategist and Executor are the AIs. The **Operator** is the human — the person whose repos, secrets, and reputation are on the line. They are not a fourth AI; they are the accountability layer the two AIs route around but never replace.
@@ -178,6 +184,8 @@ A non-trust tool is bound by four clauses:
 ## Related
 
 - [The Trust Gradient](trust-gradient.md) — the cast beyond two roles, graded by whose output is believed
+- [Callable Actors](callable-actors.md) — the Executor launching the Strategist, with the line enforced by the launcher
+- [Session Orchestration](session-orchestration.md) — many Executor sessions, one orchestrator, one tab for the Operator
 - [Operator Clearances](operator-clearances.md) — how a human gate matures into an agent clearance without losing the awareness it provided
 - [Checkpoints & Handoffs](checkpoints-handoffs.md) — the artifact that crosses the line
 - [File Handling](file-handling.md) — the "tempted to just fix it quick" pattern and the escape valve

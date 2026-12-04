@@ -130,6 +130,18 @@ If the watchdog is doing anything beyond poll → classify → alert (+ opt-in a
 
 ---
 
+## Where an agent loop runs is part of its design
+
+Agent sessions are now loops too: an orchestrator with a heartbeat, a background worker waiting on a build, an hourly intake. Their host decides whether they run at all.
+
+- **An editor-hosted session can pause when the display sleeps.** One orchestrator ran nothing for nearly eight hours overnight while the machine stayed awake. Its own scheduled wake-ups didn't fire, and its background worker's three messages queued unread. Host unattended work where display sleep can't pause it, or keep the display awake, and on waking read the clock before acting on anything time-sensitive.
+- **A background session can be stopped for idleness.** The host stopped background sessions after about an hour unattended, taking their message inboxes with them, unless a wake was pending. Keep **exactly one** wake pending: stacking extra wake-ups costs empty turns, and none at all costs the session.
+- **Prefer a fresh session per firing for hourly work.** A scheduled operating-system job that starts a short headless session each hour never drifts or compacts, and an empty hour costs almost nothing when it checks cheaply for work before starting a model.
+- **Write the heartbeat only after the work succeeded, and include the outcome.** Keep the cursor at the last item processed *successfully*, so a wake after sleep catches up instead of skipping.
+- **A platform's run status isn't evidence.** One agent platform marked a failed run as succeeded. Another left four finished records unmerged for four weeks while reporting success. Only the run's own output, found where it should be, counts. → [Bot Fleets and the Deployer](bot-fleet.md)
+
+---
+
 ## Webhooks: answer the vendor's failure model, then do the work
 
 Webhook handlers are loops too — fired by an external vendor, processing payloads under no human attention. They share most of this doc's discipline (kill switch, heartbeat, owner, tier) and add one rule of their own: **the HTTP status a handler returns is addressed to the vendor's retry-and-suspend machinery, not to a human caller** — and vendors don't all run the same machinery.
@@ -165,7 +177,7 @@ Returning 200 on a failure means the HTTP layer is no longer telling you that th
 
 One more thing a handler can't tell you: whether the vendor is sending it anything. A correct handler subscribed to no events at the vendor is dead code that reads as working — diff the events the handler switches on against the vendor's enabled-events list. See [Verify by Destination](verify-by-destination.md).
 
-### Anti-patterns
+### Webhook anti-patterns
 
 | Anti-pattern | Why it bites | Do instead |
 | :---- | :---- | :---- |
@@ -176,7 +188,7 @@ One more thing a handler can't tell you: whether the vendor is sending it anythi
 | Do the work synchronously and return 200 after | A vendor timeout counts as a failure regardless of eventual success | Acknowledge immediately, work async, record the result in the ledger |
 | Apply an external rule to internal webhooks | Loses retries from your own caller; debugging gets harder for no safety gain | Real status codes; mark the route internal |
 
-### The five-second test
+### The five-second test for webhooks
 
 *If this handler's signing secret were wrong for an hour, what would happen?* For an email-class vendor, the right answer is "the vendor still sees a healthy endpoint, and my logs show every rejected request." For a payment-class vendor, it's "the vendor retries, its dashboard goes red, and my alert fires." If either answer is "nothing, silently," the handler has the wrong class.
 
@@ -238,4 +250,7 @@ The discipline traded a 30-minute up-front setup for a 9-day silent outage avert
 - [The QA Gate](qa-gate.md) — the post-execution checklist that applies to loop deploys just as it does to feature deploys
 - [The Sanity Check](sanity-check.md) — runs inside the loop body for state-mutating loops, exactly as it would inside a Tier 2 handoff
 - [Foundation 1 in the architecture reference](architecture.md#foundation-1--repo-schema--routing) — where the orchestrator/shared-resource pattern lives
+- [Session Orchestration](session-orchestration.md) — heartbeats, wakes and silence rules for a run of agent sessions
+- [The Super-Orchestrator](super-orchestrator.md) — an hourly intake loop that reads untrusted input, and its kill switch
+- [Bot Fleets and the Deployer](bot-fleet.md) — scheduled agents on another platform: drops, heartbeats and grading
 - Back to the [main playbook](../README.md)

@@ -119,6 +119,13 @@ Adopt nothing else until you feel the matching failure. The triggers:
 | "The check was green, and it turned out it never ran" | **Honest Checks** — three exit codes, reported coverage, negative controls | [honest-checks.md](honest-checks.md) |
 | "The rule said read-only, and it wrote anyway" | **Enforcement, Not Attestation** — inventory capability; guards read posture from a file | [enforcement.md](enforcement.md) |
 | "Every session starts with half the context already full" | **The router** — the top context file becomes an index of triggers and pointers | [context-cascade.md](context-cascade.md#when-a-level-outgrows-its-budget-a-router-not-an-encyclopedia) |
+| "I spend my evenings pasting prompts between my chat AI and my terminal agent" | **Callable Actors** — the Executor launches the others, contained by the launcher | [callable-actors.md](callable-actors.md) |
+| "I have five agent tabs open and I'm answering questions in all of them" | **Session Orchestration** — one orchestrator, workers in worktrees, one tab for you | [session-orchestration.md](session-orchestration.md) |
+| "It passed review and CI, and still shipped a security hole" | **The Post-Build Red Team** — a different model family attacks the built code | [post-build-red-team.md](post-build-red-team.md) |
+| "Our rulebook is long and the rules still get broken" | **Auditing the Rules** — count which rules have a mechanism; test the mechanisms | [rule-audits.md](rule-audits.md) |
+| "The same component is copied into four repos and they've all drifted" | **Component Models** — install from a governed copy; a fix reaches every adopter | [component-models.md](component-models.md) |
+| "My scheduled bots' instructions live in a vendor's UI and nobody reviews them" | **Bot Fleets and the Deployer** — one contract, signed instructions, graded drops | [bot-fleet.md](bot-fleet.md) |
+| "I want client requests to turn into shipped work without me in the middle" | **The Super-Orchestrator** — start with two weeks of shadow mode | [super-orchestrator.md](super-orchestrator.md) |
 
 The pattern: a doc earns its place by preventing a failure you can name. If you can't name the failure, you don't need the doc yet.
 

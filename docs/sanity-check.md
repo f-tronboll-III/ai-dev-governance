@@ -27,7 +27,9 @@ The Executor runs a **pre-edit pass** — four quick checks, in order, before to
 3. **Reversibility check** — flag any step that touches something already **sent, paid, or deployed.** These are the steps that hurt when they're wrong.
 4. **Blast-radius check** *(on triggered work only)* — find every consumer of what the spec changes, **in the current code**: importers of a changed module, readers and writers of a changed table or column, callers of a changed route or action. Read each one and confirm it still behaves correctly after the change; report any that break — or that were already broken — in the delta. Search for them; never take the list from a structure map or the spec's own description of the repo, which describe a dated snapshot. *(Why this replaced a graph-consultation step: [Architecture Graphs](architecture-graphs.md#the-wall).)*
 
-**What triggers the fourth leg.** Work that touches two or more families of repos; modifies a shared resource; or makes a material change in a load-bearing domain — authentication and authorization, billing and revenue, content or voice engines, multi-tenancy, a database-layer decision, or a roadmap item locked with cross-repo dependencies. A narrow, single-repo change inside established conventions runs the first three legs only.
+**What triggers the fourth leg.** Work that touches two or more families of repos; modifies a shared resource; or makes a material change in a load-bearing domain — authentication and authorization, billing and revenue, content or voice engines, multi-tenancy, a database-layer decision, or a roadmap item locked with cross-repo dependencies. A narrow, single-repo change inside established conventions runs the first three legs only. The same triggers, plus a few for new public surfaces, decide which finished work gets a [post-build red team](post-build-red-team.md), and the consumer list this leg produces is what that red team is told to follow.
+
+**An assignment is a handoff too.** When an orchestrator session hands tasks to worker sessions, each worker runs this pass on its assignment before starting. In the source shop's first seven orchestrated runs, a worker's pass corrected the orchestrator's assignment in five ([Session Orchestration](session-orchestration.md)).
 
 If all four pass, the Executor proceeds normally. If any fails, it emits a **delta** and waits:
 
@@ -109,4 +111,6 @@ The same engagement surfaced three silent production breaks with exactly this sh
 - [Environment Targeting](environment-targeting.md) — step zero of every data-state check: which database is this?
 - [Defect Disposition](defect-disposition.md) — a defect found during the pass that contradicts the spec is a delta first, then takes a disposition
 - [Operator Clearances](operator-clearances.md) — what the Executor may act on once the pass is clean, and what still stops at the human
+- [The Post-Build Red Team](post-build-red-team.md) — the after-the-build counterpart, sharing this pass's triggers
+- [Session Orchestration](session-orchestration.md) — every worker runs this pass on every assignment
 - Back to the [main playbook](../README.md)

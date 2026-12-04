@@ -73,6 +73,8 @@ The measured result: the same headless session started at 42,817 tokens instead 
 
 The same shape applies one level down: per-repo files keep the live rules plus a short pointer list of recent changelog entries, and the entries themselves live in their own files. A rule correction edits the rule in place; the story of the correction goes in the entry.
 
+**Even a router is long, so give file-shaped rules a home where the files are.** Six weeks after the router pass, the same shop's global file was still 572 lines, against its harness's documented target of under 200. If your harness can load a rule file when the agent reads or edits a matching path, a rule about webhook handlers, migrations or auth code can leave the always-loaded file and load exactly when it applies. Prove each move with a canary: the rule must stay unloaded on an unrelated file and load on a matching one. Rules triggered by a shell command rather than a file keep a one-line stub in the router. → [Auditing the Rules](rule-audits.md#7-audit-the-always-loaded-surface-for-drift)
+
 ## Worked example
 
 Task: format and commit a change in Project X.
@@ -110,4 +112,6 @@ Resolution: Project beats Family on indentation — specificity wins on project 
 - [The Two Roles](two-roles.md) — the Executor reads this cascade at startup
 - [Governance Sync](governance-sync.md) — keeping shared cascade files aligned across roles
 - [Durable Memory](durable-memory.md) — the cross-session knowledge store loads through the same indexed-cascade shape
+- [Auditing the Rules](rule-audits.md) — counting which rules have a mechanism, path-scoped loading, and one live home per fact
+- [Component Models](component-models.md) — "new repos install; they don't port" is a rule the cascade has to carry to every agent
 - Back to the [main playbook](../README.md)

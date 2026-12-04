@@ -140,6 +140,15 @@ A leak is when a secret value lands somewhere it shouldn't — a chat transcript
 
 The principle: **the cost of an unnecessary rotation is small; the cost of a delayed rotation is unbounded.** When in doubt, rotate.
 
+### Rule 6 — Register every grant, and revoke it where it was issued
+
+Agents collect access: tokens for one script, an OAuth app for one tool, a connector on an agent platform that is account-wide by design. Nobody remembers which are still in use, so nobody dares remove them.
+
+- **Keep an access register.** Write one row per token or app grant on the day it is made, naming its single consumer. When the last consumer is retired, the grant is deleted that day. A token shared by two consumers can't be retired by either.
+- **Revoke at the issuer, not in the client.** An agent platform's own "disconnect" left its grant at the hosting platform in place. The grant carried production environment variables, domain and billing purchases, team management and firewall rights, and it went on refreshing its token every hour all day after the agent-side disconnect. Disconnecting the app at the hosting platform revoked every token at once. Mail and calendar connectors on a bot platform behaved the same way: they were gone only after access was revoked at the identity provider.
+- **Sweep for access nobody uses**, on a calendar and after any agent platform is retired. One sweep removed idle account tokens and web sessions and two unused OAuth apps, and narrowed a database integration from every project to the three it served.
+- **Expiry is a trade-off, so choose it on purpose.** Rule 4's annual rotation is one answer. The source shop chose the other for its platform tokens: no expiry, a register row, deletion at decommission, and a yearly review on the calendar, because an expiring token breaks something on a date nobody remembers. Either is defensible. What isn't defensible is not knowing which one you chose.
+
 ## When the Strategist needs to "test" something
 
 This is the equivalent of the [Strategist's "just fix it quick" temptation in file handling](file-handling.md#when-the-strategist-is-tempted-to-just-fix-it-quick), and the same shape as [the Operator's hard line in two-roles](two-roles.md#the-operators-hard-line-what-even-the-executor-doesnt-do) — the Executor can ship; the Operator owns the irreversible step. The Strategist is debugging a webhook signature mismatch and asks the operator for the signing secret so it can compute a hash by hand. Don't.
@@ -189,6 +198,9 @@ The discipline traded a 30-minute setup for a leak resolution that took 15 minut
 | Reporting a credential revoked on a 401 | A bad read and a bad secret return the same error | Show the stripped length; re-probe from a second client |
 | Reading a 401 from a management API as a bad key | It's the wrong plane, not the wrong key | Record which credential reaches which plane |
 | Trusting a public repo's successful read to prove a token works | Public repos fall through to anonymous access; a malformed token reads fine and fails only on write | Verify a token against an authenticated identity call, or a non-mutating write check |
+| Disconnecting an agent's access from inside the agent's own app | The grant at the issuer survives, and keeps refreshing | Revoke at the issuer or identity provider; confirm from the platform's own inventory |
+| A token with no named consumer | Nobody can tell whether it's safe to delete, so it stays forever | One register row per grant, written the day it is made |
+| Typing a password through a tool whose arguments are logged | The value lands in the transcript | Fill from a short-lived owner-only file, opened and deleted at once |
 
 ## Adapt it to your setup
 

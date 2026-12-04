@@ -73,6 +73,15 @@ When a report flags something a security control produces:
 
 The same shape shows up everywhere a number can be gamed: a firewall baseline kept on projects that have never been attacked; a lint warning silenced to hit a count; a private site that deliberately lets the major crawlers in so they can read its no-index header. Suppression is not remediation, in any of them.
 
+### Acceptance criteria that can come back red
+
+An acceptance criterion is a check, and it is held to the same standard as any other: **it must be able to fail.** Write each one as the command, probe or screenshot that fails before the work and passes after. "Looks right" and "tests should pass" can't fail, and neither could one orchestrated run's acceptance line, "nothing else on the page changes". Two companions:
+
+- **A negative names its evidence.** "Unaffected", "none" and "no other" each name the command or query that showed them. A gatherer once reported three repos "unaffected" without reading their install step, and a fleet-wide change built on that negative turned ten repos' secret scans red.
+- **The same failure twice: stop.** When a second attempt fails the same way, a third identical try is missing a fact, not an attempt. Report both attempts and the error, then work on whatever isn't blocked. Stopping escalates the problem; it never lowers the effort of the review that follows.
+
+→ [Session Orchestration](session-orchestration.md) applies all three to every assignment.
+
 ### Before adding a detector, check the reading
 
 One shop's external monitors produced three alarming reports in a week. All three were misleading — not wrong about what they saw, but wrong in what they implied. Detection was never the bottleneck; interpretation was. **Don't answer a detection gap by adding another detector** until you've confirmed the ones you have are being read correctly.
@@ -117,6 +126,9 @@ Without the coverage line, the two-weeks-later run would have reported *three fo
 | Reading a count as a trend without the instrument's version | The tool improved and the code looks worse, or the reverse | Record method and version with every count |
 | Disabling a control to zero a report | Green report, protection gone, nothing errors | Record as not-a-defect; bring real costs to the Operator |
 | Adding a detector because the last report was confusing | More signal you also can't read | Fix the interpretation first |
+| An acceptance criterion that can't fail | It passes whether or not the work is right | Name the check that is red before the work and green after |
+| Acting on "unaffected" with no command behind it | A negative with no evidence is a guess | Every negative names the command or query that showed it |
+| A third identical retry | Retrying doesn't supply the missing fact | Stop at the second identical failure and escalate |
 
 ## Adapt it to your setup
 
@@ -132,4 +144,6 @@ Without the coverage line, the two-weeks-later run would have reported *three fo
 - [The QA Gate](qa-gate.md) — the gate is itself a set of checks, and inherits all of this
 - [Reading the Outside World](external-sources.md) — the fetch-side version: a blocked source is not an absent one
 - [Enforcement, Not Attestation](enforcement.md) — a guard is a check that blocks; the same fail-direction choices apply
+- [Auditing the Rules](rule-audits.md) — the same honesty applied to guards, hooks and skills
+- [Session Orchestration](session-orchestration.md) — falsifiable acceptance and an independent check on every DONE
 - Back to the [main playbook](../README.md)

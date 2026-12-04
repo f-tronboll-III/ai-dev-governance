@@ -31,6 +31,8 @@ The Executor runs these in order; any failure blocks "done":
 
 Step 3's scan and step 5's lint output are themselves checks, and inherit everything in [Honest Checks](honest-checks.md): a scan that couldn't run is not a scan that found nothing.
 
+**After the gate, for triggered work: the red team.** When the work hits a trigger (auth, money, a new surface outsiders can reach, a new send path, personal data, a shared-component release), a reader from a different model family attacks the code as built, and the Executor verifies every finding. The push isn't held. What waits is calling the work done, switching it on in production, and telling a client it's ready. See [The Post-Build Red Team](post-build-red-team.md).
+
 ## Worked example
 
 A feature looks done. The **diff audit** (step 2) shows a change to an auth-middleware file the task never mentioned — the agent "tidied" it while passing through. The gate blocks completion. The stray change is reverted, or escalated as its own task per [Bounded Deviation](bounded-deviation.md).
@@ -68,5 +70,6 @@ Without step 2, that change ships silently, and someone spends next Tuesday debu
 - [Defect Disposition](defect-disposition.md) — step 5 in full
 - [Verify by Destination](verify-by-destination.md) — step 10 in full: what "live" means for each kind of change
 - [Honest Checks](honest-checks.md) — the gate is a set of checks; this is how to keep each one believable
+- [The Post-Build Red Team](post-build-red-team.md) — what runs after the gate for triggered work, before "done"
 - [Post-execution QA — full overview](architecture.md#layered-protocol--post-execution-qa-tier-2)
 - Back to the [main playbook](../README.md)

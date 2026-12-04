@@ -62,7 +62,13 @@ For multi-step work behind a login — pulling a report from a SaaS portal, plac
 - **A mid tier executes** the mechanical browser work in the operator's session.
 - **Heavy tier verifies the outcome**, through an API wherever one exists rather than by trusting the executing agent's report.
 
-The operator invokes it, because it runs in their session — and **the operator types every password and every two-step code, never the agent.** This is the same shape as every other delegation in the playbook: the judgment stays up, the mechanics go down, and the verification comes back up.
+The operator invokes it, because it runs in their session. This is the same shape as every other delegation in the playbook: the judgment stays up, the mechanics go down, and the verification comes back up.
+
+**Credentials follow one boundary: a secret value never enters the transcript.** An earlier version of this doc said the operator types every password and every two-step code. The source shop has since moved two credential classes to the agent, by an operator ruling, and kept everything bound to a device with the human:
+
+- **Passwords.** A password the operator hands over goes straight into the credential store, by a masked read that never echoes it. To sign in, the agent fills the field from a short-lived, owner-only file that it opens in a throwaway tab and deletes immediately. It never types the value through a tool whose arguments are logged. It makes one attempt, and a refusal goes back to the human, because repeated failures lock accounts.
+- **Emailed sign-in codes.** The agent requests the code and reads it from the operator's mailbox itself. It takes only the newest message from that site's own sender that arrived after the request.
+- **Still the human's:** authenticator and SMS codes, device approvals, passkeys and CAPTCHAs. Whoever holds the device answers.
 
 ### Scheduled watchers
 

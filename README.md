@@ -49,7 +49,10 @@ Then, given my setup:
 - My Strategist tool: <e.g. ChatGPT in the web app>
 - My Executor tool: <e.g. Codex, Claude Code, Cursor, or Grok Build in my terminal>
 - Any other AI surfaces I use: <e.g. a recon/search agent, a cheap bulk model,
-  a second chat model with read-only repo access — or none>
+  a second chat model with read-only repo access, scheduled bots on a vendor's
+  platform — or none>
+- Can my Executor launch the other models itself, or do I carry prompts
+  between them? <yes / no / not sure>
 - Where my files live: <e.g. ~/dev, GitHub org "acme">
 
 Assess how to adapt this governance model to MY environment. Tell me:
@@ -57,7 +60,9 @@ Assess how to adapt this governance model to MY environment. Tell me:
 2. For any other surface I listed, what trust grade it should have and what
    it must never do (see docs/trust-gradient.md).
 3. What my AGENT.md cascade should look like (global → family → project).
-4. The single smallest first step I can take this week.
+4. Whether my Executor should launch the other models itself, and what
+   each launcher must enforce (see docs/callable-actors.md).
+5. The single smallest first step I can take this week.
 Flag anything in this model that doesn't fit my situation — don't force it.
 ```
 
@@ -106,6 +111,10 @@ Run it for a year and the cast usually grows past two — a recon agent that swe
 | **Operator** (human) | Rarely | — | Sets the grades, approves deltas, owns what can't be undone |
 
 Each row is a role you can fill with any vendor, or leave empty. The shop this playbook came from currently runs a chat-app Strategist, a read-only maverick co-strategist that exists to argue, one terminal Executor that ships and orchestrates cheaper models beneath itself, plus a recon agent and a bulk-compute model whose output is tagged unverified until an in-trust actor checks it. Every one of those is swappable. → [The Trust Gradient](docs/trust-gradient.md)
+
+### …and the human stops being the message bus
+
+The newest growth is in a third direction: **who carries the messages.** The Executor now launches the Strategist, the co-strategist and the recon agent itself, through launchers that enforce each one's limits at launch, so the Operator no longer pastes prompts between apps ([Callable Actors](docs/callable-actors.md)). The recon agent from another model family doubles as the red team that attacks large work as built ([The Post-Build Red Team](docs/post-build-red-team.md)). Many Executor sessions run as one coordinated run under an orchestrator session, with one tab for the Operator's answers ([Session Orchestration](docs/session-orchestration.md)). A ruled and red-teamed design takes client requests from email to shipped work ([The Super-Orchestrator](docs/super-orchestrator.md)). Scheduled bots on another vendor's platform follow signed instructions, and a deployer bot is the only thing that creates or changes them ([Bot Fleets and the Deployer](docs/bot-fleet.md)). In every case the line holds: **only the Executor commits, and nothing believes what hasn't been checked.**
 
 ---
 
@@ -208,6 +217,9 @@ You've over-engineered this if:
 - You're maintaining trust grades for a cast of one.
 - You're gating your agent on steps it can do more safely than you can, and the gate has never once caught anything.
 - You're writing guards and posture files for a single agent that has no write access to anything that matters.
+- You're running an orchestrator session for two tasks you could have done one after the other.
+- You're red-teaming a copy edit.
+- You're maintaining a shared-component registry for a component only two repos use.
 
 **The transferable core is small:** two roles, files as the only memory, reality-check before executing, declared precedence, accept drift and catch it on audit, tag anything you haven't checked, and verify where things landed. Everything else earns its place by surviving a real failure first.
 
@@ -224,6 +236,7 @@ Each facet of the model, presented in isolation with worked examples. Start with
 | [Getting Started](docs/getting-started.md) | The smallest useful adoption: two roles, one `AGENT.md`, one checkpoint — in 30 minutes |
 | [The Two Roles](docs/two-roles.md) | Choosing your Strategist and Executor; drawing the line between them; the implicit Operator role |
 | [The Trust Gradient](docs/trust-gradient.md) | Grading a cast of five AI surfaces: who authors, who's provisional, whose output is a tagged lead that expires |
+| [Callable Actors](docs/callable-actors.md) | The Executor launches the Strategist, co-strategist and recon agent itself; containment checked at launch, model and effort named and read back |
 | [The Context Cascade](docs/context-cascade.md) | Building an `AGENT.md` hierarchy that resolves conflicts cleanly — and keeping the top file a router, not an encyclopedia |
 | [File Handling](docs/file-handling.md) | Which tool, which filesystem, verify by reading back, recover from crashes |
 | [Checkpoints & Handoffs](docs/checkpoints-handoffs.md) | Templates, the session-resume protocol, and the state cascade when your governance file outgrows one page |
@@ -231,19 +244,25 @@ Each facet of the model, presented in isolation with worked examples. Start with
 | [Bounded Deviation](docs/bounded-deviation.md) | The exact rule for when an Executor may stray from the spec |
 | [Operator Clearances](docs/operator-clearances.md) | Which human approval gates are protecting you and which are ceremony — and how to retire the second kind safely |
 | [Enforcement, Not Attestation](docs/enforcement.md) | Why "you're read-only today" changes what an agent believes, not what it can do — capability inventories, posture files, guards, and quarantine by construction |
+| [Auditing the Rules](docs/rule-audits.md) | 49 of 64 rules were prose only, a hook spoke into a log nobody read, a skill lost every blind vote — test the governance like code |
 | [The Delta Log](docs/delta-log.md) | Counting deltas across families until a pattern becomes a standard |
 | [Governance Sync](docs/governance-sync.md) | Keeping Strategist and Executor in sync through files; handling sync conflicts |
 | [The Roadmap System](docs/roadmap-system.md) | Two genres, the index, and why surfaces are allowed to drift |
 | [The QA Gate](docs/qa-gate.md) | The fixed checklist that defines "done" |
+| [The Post-Build Red Team](docs/post-build-red-team.md) | A different model family attacks large work as built; the Executor verifies every finding before switch-on |
 | [Defect Disposition](docs/defect-disposition.md) | Fix it, record it, or pin it under a ceiling that only goes down — why "pre-existing, not my work" is not a disposition |
 | [Honest Checks](docs/honest-checks.md) | Three exit codes, reported coverage, negative controls — and never trading a security control for a clean report |
 | [Verify by Destination](docs/verify-by-destination.md) | A 200, a message id, and a successful push all describe the request; only the destination describes the result |
 | [Model Orchestration](docs/model-orchestration.md) | Down-model the gathering, keep the judging Heavy — plus the second axis, reasoning effort, that is not the same dial |
+| [Session Orchestration](docs/session-orchestration.md) | One orchestrator session, many worker sessions in worktrees, one tab for the Operator — ten protocol versions from eight runs |
+| [The Super-Orchestrator](docs/super-orchestrator.md) | Untrusted client requests in, work shipped: reader / builder / courier lanes, gates as code, autonomy earned per class |
 | [Durable Memory](docs/durable-memory.md) | One fact per file, typed and dated, in an indexed cross-session store — the antidote to re-correcting the same thing every session |
 | [Architecture Graphs](docs/architecture-graphs.md) | Fresh, on-demand views of one repo for a Strategist about to design on it — and why a standing refresh duty was retired on measurement |
 | [Reading the Outside World](docs/external-sources.md) | Primary sources, the fetch-render-distill ladder, and why a monitor with the wrong user agent watches nothing |
 | [Infrastructure Limits](docs/infrastructure-limits.md) | A dated, operator-verified file that beats stale AI memory about vendor limits, prices, and gotchas |
 | [Autonomous Loops](docs/autonomous-loops.md) | Kill switches, heartbeats, and the discipline for code that runs when no one is watching |
+| [Bot Fleets and the Deployer](docs/bot-fleet.md) | Scheduled agents on a platform you don't host: one contract, signed instructions, a deployer bot, graded drops |
+| [Component Models](docs/component-models.md) | Install shared components from a governed model, never port them from a live repo — and a fix reaches every adopter the same session |
 | [Secrets and Rotation](docs/secrets-and-rotation.md) | Credential hygiene with two AIs in the room; rotation and leak protocols; why a bad read looks exactly like a revoked key |
 | [Environment Targeting](docs/environment-targeting.md) | Which database is this? Markers beside every credential, "no marker means production," and the guard that reads them |
 | [Dependency Management](docs/dependency-management.md) | Lockfile-as-truth; cadences for patch / minor / major; monthly audit |

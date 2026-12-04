@@ -94,6 +94,20 @@ Not every gate is permanent-or-retired. A third shape is a **freeze**: a scoped,
 
 That's a well-formed freeze: a **scope** (three named domains), a **prohibition**, an **exception path**, and a **sunset condition**. A freeze without a sunset silently becomes a permanent gate that nobody remembers the reason for — and those are the hardest kind to retire, because the justification is gone and only the ritual remains.
 
+### Standing delegation, with a reserved list
+
+When many agent sessions run at once under one orchestrator ([Session Orchestration](session-orchestration.md)), relaying every design question to the Operator makes the Operator the bottleneck. The source shop's Operator answered that with one standing ruling: *unless operator input is absolutely required, make the best decisions as they arise.* It is a clearance for judgment rather than for an action, and it has the same parts as any other:
+
+- **Quote it verbatim where it's used**, in the run's header, narrowed if the Operator narrowed it for that run.
+- **Log every ruling made under it, with its premise and the evidence for that premise.** That log is the announce step.
+- **A reserved list it never covers:** unbounded production writes, anything already sent or paid, registrar and billing, trading away a security control, and a deviation from a governance rule.
+- **A ruling that reaches the whole fleet needs positive evidence for every consumer.** The one wrong ruling in the first run that used delegation rested on an inventory's unevidenced "unaffected".
+- **Authority travels only as the Operator's verbatim words**, quoted for the one decision they answered. Approval in one context doesn't extend to the next.
+
+### Earning autonomy, measured
+
+A gate can also retire one class at a time, on a measured record instead of a feeling. The source shop's design for unattended client work ([The Super-Orchestrator](super-orchestrator.md)) lets a reply type become eligible for auto-send, for one client, only after 20 drafts in a row were sent unchanged. One edit resets the count, and the Operator still rules on each graduation. Some message types (a price, a date, scope, a commitment, legal language) never graduate. The same shape works for any gate: **count the times it caught nothing, define the reset, and keep a list that never earns its way out.**
+
 ### Why this isn't just loosening the rules
 
 It reads like a relaxation. It's actually a redistribution: the ceremonial gates go away, and the attention they were absorbing moves to the gates that genuinely prevent something. An Action Block holding one irreversible item gets read. An Action Block holding six pastes and one irreversible item gets skimmed — and the whole point of the Operator role is that the irreversible item gets *read*.
@@ -146,4 +160,6 @@ Contrast the item that stayed: the registrar transfer. It's still in the Action 
 - [The Sanity Check](sanity-check.md) — what runs *before* a cleared action, and why reads are never handed to the human
 - [The QA Gate](qa-gate.md) — where the announce step lands in the completion summary
 - [Autonomous Loops](autonomous-loops.md) — clearances for code that acts with no one in the room at all
+- [Session Orchestration](session-orchestration.md) — standing delegation inside a run of many sessions
+- [The Super-Orchestrator](super-orchestrator.md) — autonomy earned per class of change and per message type, through phases with exit tests
 - Back to the [main playbook](../README.md)

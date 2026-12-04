@@ -107,6 +107,14 @@ The drop folder exists because the first version blocked every write and left th
 
 A rule that works around a tool's bug carries four things: **the rule**, with its reason, so the agent knows what to do instead; **a hook** that blocks the call deterministically, so a mid-turn lapse can't reintroduce the failure; **a removal condition**, as a named test (*"once a flow completes cleanly in the fixed build"*); and **an instruction to delete the rule and the hook together.** A prose-only workaround lapses; a hook with no explanation leaves the agent unable to recover or explain; a workaround with no removal condition becomes folklore that outlives the bug.
 
+### Check the containment when the run starts
+
+A launched actor's limits are written in its configuration, and the configuration is a claim. The run's own initialization record (its actual tool list, connectors, billing source and permission mode) is the fact. A launcher that reads that record in the first seconds and kills the run on any mismatch enforces the limits. One that only passes the right flags is attesting to them. The same goes for a sandbox: prove it with a canary before trusting it, including one canary with an ordinary name, so a deny rule can't be confused with a tool that skips hidden files by default. → [Callable Actors](callable-actors.md), [Auditing the Rules](rule-audits.md)
+
+### Don't install a tool your guards can't see
+
+Every command-line client you add is a door. A guard that watches one database tool's migrate command doesn't see a raw SQL client pointed at the same database. One shop installed its local toolchain from evidence (only tools that transcripts showed sessions actually needed) and deliberately withheld the SQL client, because the database guard didn't watch it. **Adding a tool means adding it to the guard, or not adding it.**
+
 ### A refusal carries the guidance
 
 Write the refusal message as the instructions for doing it right: *read the zone first; create the alias before the record; check which provider serves the zone; verify both records after.* Forcing a hundred-kilobyte protocol read mid-outage to deliver knowledge that fits in the refusal is the friction that gets guards switched off. And **a guard argued past protects nothing** — the agent reports the refusal and what would clear it, and stops.
@@ -155,6 +163,10 @@ At no point was the fallback's grade changed, and at no point did anything depen
 | "Context loaded ✓" | An attestation, from the actor being governed | Log the reads; refuse the first write until they appear |
 | Auditing an armed window by file timestamps | Sync tools rewrite timestamps | Diff by content and the actor's own log |
 | A refusal with no guidance | Gets argued past or switched off mid-incident | Put the how-to in the refusal text |
+| Trusting the flags you launched an actor with | Inherited settings and connectors can widen it silently | Read the run's initialization record; kill on mismatch |
+| Installing a client your guard doesn't watch | A new, unguarded door to the same database | Guard it, or withhold it |
+| A gate written as an instruction to an orchestrator with standing delegation | It can decide the gate doesn't apply | A check on the push that refuses ([The Super-Orchestrator](super-orchestrator.md)) |
+| Assuming the guards work because they're installed | Whole-string matches block harmless commands and miss real ones; rewrites regress | A fixture testbed, a red team, never weaker than the predecessor ([Auditing the Rules](rule-audits.md)) |
 
 ## Adapt it to your setup
 
@@ -171,4 +183,7 @@ At no point was the fallback's grade changed, and at no point did anything depen
 - [Honest Checks](honest-checks.md) — a guard is a check that blocks; the same three states and fail directions apply
 - [Model Orchestration](model-orchestration.md) — the recon agent's place in the tier routing, and harness defaults that stop delegation silently
 - [Defect Disposition](defect-disposition.md) — where an un-removed capability lives until the audit is done
+- [Auditing the Rules](rule-audits.md) — counting which rules have a mechanism, and testing the mechanisms
+- [Callable Actors](callable-actors.md) — containment checked at launch, for every actor the Executor starts
+- [Bot Fleets and the Deployer](bot-fleet.md) — signed instructions and commit guards for agents you don't host
 - Back to the [main playbook](../README.md)

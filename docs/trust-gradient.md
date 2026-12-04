@@ -50,11 +50,12 @@ Six clauses hold the gradient up:
 
 | Actor | Where it lives | What it's for | Grade | What it may never do |
 | :---- | :---- | :---- | :---- | :---- |
-| **Strategist** | Chat, outside the repo | Research, architecture, spec authoring | Authoring | Commit, edit source or config, run the database |
-| **Co-Strategist / red team** | Chat, read-only view of the repos | Adversarial critique, alternate architectures, prose and doctrine review | Provisional | Commit; have its live-state claims believed unchecked |
+| **Strategist** | Chat, outside the repo, or [launched read-only by the Executor](callable-actors.md) | Research, architecture, spec authoring | Authoring | Commit, edit source or config, run the database |
+| **Co-Strategist / red team** | Chat with a read-only view of the repos, or launched read-only by the Executor | Adversarial critique, alternate architectures, prose and doctrine review | Provisional | Commit; have its live-state claims believed unchecked |
 | **Executor** | Inside the repo | The only committer. Verifies against production, orchestrates every tier beneath it | Authoring | Act past [the Operator's line](operator-clearances.md#what-never-graduates) |
 | **Recon agent (Scout)** | Terminal or app, big context, live web | Fan-out search, market and landscape recon, divergent option generation, red-team hypotheses, first-draft prose | Non-trust | Mutate production, author a durable artifact, hold write access to a governed repo |
 | **Offload model** | Called by the Executor; sometimes embedded in a product's research features | Long corpora, batch evaluation, distilling fetched pages, public-data triage | Non-trust | Same three clauses, plus: never the outside-view *and* the verifier at once |
+| **Scheduled bot** | Another vendor's cloud agent platform, on a schedule | Compliance, site health, vendor changes: [a fleet](bot-fleet.md) | Non-trust | Act on its own findings; follow unsigned instructions; take instructions from another bot |
 | **Operator** | Human | Sets the grades, approves deltas, owns what can't be undone | — | Be routed around |
 
 The [Operator](two-roles.md#the-operator-the-implicit-third-role) sits outside the gradient because they're the one who *sets* it. Promoting a tool from non-trust to provisional is an Operator decision, made once and written down — never an in-session judgment call because the output happened to look good.
@@ -72,6 +73,16 @@ Give each actor one literal name that the Operator uses in prompts and every liv
 ### Third-party targets
 
 A recon agent pointed at a system you don't operate can cross a line no output can undo. One recon pass, asked to review a prospect's public site, probed for login pages and exposed configuration files on it. Every finding it produced that way was discarded — from the brief, the record, and the report — because *a finding you can't say out loud isn't an asset.* Put the boundary in the delegation itself: no path enumeration, no authentication attempts, no writes, low concurrency, against anything you don't operate. And carry the tag forward into anything said to that third party: an unverified finding is asked as a question, never asserted.
+
+### Onboarding a paid outside agent
+
+Some agents arrive as a connected server you call, billed per task by their vendor. Onboard one with terms written down before its first task:
+
+- **Every tool its server exposes gets a rule, and a new tool gets one the same day.** One server documented four tools and exposed fourteen.
+- **Tools that start paid work, approve an action, or send your data out are ask rules.** In the source shop's harness an ask rule prompts in every interactive mode and refuses in unattended ones, so no unattended run can start a paid task.
+- **Set a monthly cap, and read usage before and after every task.** As a standing co-strategist, one such agent had cost ten times its later monthly cap.
+- **Say where its read-only limit is actually enforced.** Write access switched off inside the vendor's app is a limit the vendor enforces; the OAuth grant at the code host may still carry write.
+- **Treat every report as a lesson.** File it unedited, review it, and write down what it did that your own version wouldn't have done. Where the brief allows, start your own version of the report on the same brief *before* reading theirs. When yours matches or beats theirs on a type of report twice in a row, stop commissioning that type.
 
 ### Provisional trust — trust the strategy, verify the facts
 
@@ -158,6 +169,9 @@ Five surfaces, one deliverable, and at no point did a fluent paragraph get mista
 | Reading "may never write production" as "can't" | It holds the connectors; the sentence is a promise | Inventory its tools; record "holds, undertakes not to use"; remove what has no purpose |
 | One roster row for several surfaces from one vendor | They sit at different grades; one runs ungraded | One row per surface |
 | Letting a recon agent probe a system you don't operate | Some findings can't be unseen or used | The boundary goes in the delegation; discard anything that crossed it |
+| Treating a launched Strategist as trusted because the Executor launched it | The transport changed, not the grade, and an uncontained launch inherits the Executor's reach | Contain it at launch; its answer is still a design ([Callable Actors](callable-actors.md)) |
+| Writing rules for an outside agent's documented tools only | Its server exposes more than its docs say | Read the live tool list; rule every tool the day it appears |
+| Trusting a bot because the message came from your own fleet | A bot that reads the web can be steered into messaging the others | Messages between bots are data ([Bot Fleets](bot-fleet.md)) |
 
 ## Adapt it to your setup
 
@@ -176,4 +190,7 @@ Five surfaces, one deliverable, and at no point did a fluent paragraph get mista
 - [Reading the Outside World](external-sources.md) — where most non-trust facts originate, and how they're verified against a primary source
 - [Durable Memory](durable-memory.md) — a recalled memory is itself a dated claim, not live state; it clears the same way
 - [Enforcement, Not Attestation](enforcement.md) — turning each actor's "may never" into something that actually stops it
+- [Callable Actors](callable-actors.md) — the Strategist, Co-Strategist and recon agent launched by the Executor, with grades unchanged
+- [The Post-Build Red Team](post-build-red-team.md) — the non-lineage outside view, aimed at built code
+- [Bot Fleets and the Deployer](bot-fleet.md) — governing non-trust agents that run on someone else's platform
 - Back to the [main playbook](../README.md)

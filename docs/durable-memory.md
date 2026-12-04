@@ -117,6 +117,15 @@ The admission rule is written at the top of the resident file itself: **a new me
 
 One more failure the two layers introduce: **give every index exactly one live home.** One shop found three stale copies of its index tree in a mirror, written there by a sync script that routed files by basename. Copies drift, and whichever one a session happens to load wins. The sync script now refuses to write an index anywhere but its one home.
 
+### Lint the memory against the world
+
+Rule 3 says a recalled memory reflects when it was written. Several hundred memories later, nobody re-reads them, so the store goes stale one fact at a time. The source shop added a weekly lint in two layers:
+
+- **A deterministic pass**, with the usual three exit codes. It flags broken index pointers, orphan files, bad frontmatter and cited paths that no longer exist. It also produces a review queue ranked by age and volatility, boosted when a file a memory cites has changed since the memory was last touched.
+- **A sandboxed reviewer**: a headless model run with no user settings, no shell, no network and no connectors, which can write only to its own output folder. It works down the queue and proposes corrections, each with the file and line that show what's true now. **An attended session applies them.** The reviewer never edits memory itself.
+
+The first run corrected six stale facts and confirmed nine. Building the sandbox taught its own lesson: its negative control caught three settings traps before the reviewer was trusted ([Auditing the Rules](rule-audits.md#5-give-every-unattended-reviewer-a-negative-control)).
+
 ## When the Strategist drafts a handoff against memory alone
 
 Same temptation as every other Strategist shortcut. The five-second test: *am I about to design against a memory I haven't re-verified, when the underlying file or table or flag the memory describes might have moved?* If yes, stop and verify.
@@ -177,4 +186,5 @@ The discipline traded a 30-second memory read per session for the elimination of
 - [Checkpoints & Handoffs](checkpoints-handoffs.md) — checkpoints capture *what happened this session*; memory captures *what should hold across sessions*
 - [Bounded Deviation](bounded-deviation.md) — a memory is what a Sanity Delta becomes once it's promoted from a one-time exception to a standing rule
 - [Sanity Check](sanity-check.md) — verifying a memory's referents against live code is the same shape as the pre-edit sanity pass
+- [Auditing the Rules](rule-audits.md) — the memory lint's sandboxed reviewer, and the negative control that proved it
 - Back to the [main playbook](../README.md)
