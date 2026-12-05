@@ -1,1 +1,17 @@
 .DS_Store
+
+# Env files, ignored by default, including backups such as .env.local.bak-20260101.
+# Templates carrying variable names only stay committable.
+.env*
+!.env*.example
+!.env*.template
+
+# Throwaway scratch scripts in the repo root. Root-anchored on purpose, so
+# `_`-prefixed source files in subdirectories stay tracked.
+/_*.ts
+/_*.tsx
+/_*.js
+/_*.jsx
+/_*.cjs
+/_*.mjs
+/_*.mts
